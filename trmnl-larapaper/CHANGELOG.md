@@ -10,6 +10,14 @@ between upstream releases takes a `-1`, `-2` suffix.
 Each entry starts with the bundled LaraPaper release's own notes (on the version that
 first bundles it), followed by the add-on's own changes under "Home Assistant add-on".
 
+## [0.52.1-1] - 2026-12-18
+
+### Home Assistant add-on
+
+- Fixed the dashboard answering with an error (500) since 0.52.0: Laravel's start-up
+  optimize step ran as root and left compiled Livewire views that LaraPaper couldn't
+  write; they belong to LaraPaper's own user (www-data) again
+
 ## [0.52.1] - 2026-12-18
 
 ### LaraPaper 0.52.1

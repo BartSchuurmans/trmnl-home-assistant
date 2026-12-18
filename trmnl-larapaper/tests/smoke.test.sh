@@ -94,6 +94,11 @@ for service in queue:work schedule:work; do
     check "$service has a writable HOME (${home:-none})" docker exec -u www-data "$APP" test -w "${home:-/missing}"
 done
 
+# Laravel's caches, written at start-up by `php artisan optimize` as root, belong to
+# www-data: LaraPaper 0.52.0's Livewire compiles views into them on request (else 500)
+check "Laravel's caches belong to www-data" sh -c \
+    "test -z \"\$(docker exec $APP find /var/www/html/storage/framework /var/www/html/bootstrap/cache ! -user www-data)\""
+
 # A recipe transform (LaraPaper 0.47.0+) runs: Node under its permission model, so a
 # confined add-on (SMOKE_DOCKER_ARGS) is shown to allow it
 # shellcheck disable=SC2016 # PHP code
